@@ -36,5 +36,5 @@ The input file must be a .dlg file. The output file is a .dlp (dialog language p
 You can test your compiled script (the produced .dlp file) by using :
 
 ```bash
-$$ dlgv [script.dlp]
+$$ dlgvm [script.dlp]
 ```
