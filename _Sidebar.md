@@ -14,12 +14,12 @@
   * [[Type checking|Language#Type checking]]
 
 * [[Compilation|Compilation]]
-  * [[Grammar|Grammar]]
-  * [[Optimisations|Optimisations]]
+  * [[Grammar|Compilation#Grammar]]
+  * [[Optimisations|Compilation#Optimisations]]
 
 * [[Bytecode|Bytecode]]
-  * [[Structure|Structure]]
-  * [[Opcodes|Opcodes]]
+  * [[Structure|Bytecode#Structure]]
+  * [[Opcodes|Bytecode#Opcodes]]
 
 * [[Interpreter|Interpreter]]
-  * [[Implementation|Implementation]]
+  * [[Implementation|Interpreter#Implementation]]
