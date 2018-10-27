@@ -21,5 +21,5 @@
   * [[Structure|Structure]]
   * [[Opcodes|Opcodes]]
 
-*  [[Interpreter|Interpreter]]
+* [[Interpreter|Interpreter]]
   * [[Implementation|Implementation]]
