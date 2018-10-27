@@ -4,22 +4,22 @@
 ***
 
 * [[Language|Language]]
-  * Messages & choices
-  * Expressions
-  * String literals
-  * Flow control & conditions
-  * Variables
-  * Display options
-  * Game interactivity
-  * Type checking
+  * [[Messages & choices|Messages & choices]]
+  * [[Expressions|Expressions]]
+  * [[String literals|String literals]]
+  * [[Flow control & conditions|Flow control & conditions]]
+  * [[Variables|Variables]]
+  * [[Display options|Display options]]
+  * [[Game interactivity|Game interactivity]]
+  * [[Type checking|Type checking]]
 
-* Compilation
-  * Grammar
-  * Optimisations
+* [[Compilation|Compilation]]
+  * [[Grammar|Grammar]]
+  * [[Optimisations|Optimisations]]
 
-* Bytecode
-  * Structure
-  * Opcodes
+* [[Bytecode|Bytecode]]
+  * [[Structure|Structure]]
+  * [[Opcodes|Opcodes]]
 
-* Interpreter
-  * Implementation
+*  [[Interpreter|Interpreter]]
+  * [[Implementation|Implementation]]
