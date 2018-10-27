@@ -1,7 +1,7 @@
 This section explains the DLG language syntax.
 
 There are different constructs in the language that are explained in the following subsections :
-* [[Messages & choices|#Messages & choices]]
+* [[Messages & choices|Language#Messages & choices]]
 * [[Expressions|Expressions]]
 * [[String literals|String literals]]
 * [[Flow control & conditions|Flow control & conditions]]
