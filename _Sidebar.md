@@ -4,9 +4,9 @@
 ***
 
 * [[Language|Language]]
-  * [[Messages & choices|Language#Messages & choices]]
   * [[Expressions|Language#Expressions]]
   * [[String literals|Language#String literals]]
+  * [[Messages & choices|Language#Messages & choices]]
   * [[Flow control & conditions|Language#Flow control & conditions]]
   * [[Variables|Language#Variables]]
   * [[Display options|Language#Display options]]
