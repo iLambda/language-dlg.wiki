@@ -1,5 +1,5 @@
 * [[Home|Home]]
-* [[Getting started|Startup]]
+* [[Getting started|Getting started]]
 
 ***
 

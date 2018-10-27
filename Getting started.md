@@ -1,6 +1,4 @@
-# Getting started
-
-## Building
+# Building
 
 This project depends on the following modules :
 
@@ -22,7 +20,7 @@ In order to install the compiler, just type :
 $$ make install
 ```
 
-## Use the compiler
+# Use the compiler
 
 To use the compiler, you can just type :
 ```bash
@@ -31,7 +29,7 @@ $$ dlgcompile [input.dlg] [output.dlp]
 
 The input file must be a .dlg file. The output file is a .dlp (dialog language p-code) file,
 
-## Test your script
+# Test your script
 
 You can test your compiled script (the produced .dlp file) by using :
 
