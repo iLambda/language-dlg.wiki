@@ -3,7 +3,7 @@
 
 ***
 
-* Language
+* [[Language|language/Language]]
   * Messages & choices
   * Expressions
   * String literals
