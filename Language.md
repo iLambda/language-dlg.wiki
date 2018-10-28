@@ -43,6 +43,18 @@ If you do not wish to use the `\n` character, you can just add a line break in t
 Nice to meet you !"
 ```
 
+### Comments
+
+Sometimes, in your dialog, you will want to indicate what you're doing (this is very recommended, especially if you're going to share your dialog with other team members). You can add comments (that is, text that don't do anything and is just there for explanations) in a DLG script just by adding a semicolon (`;`) in front of some text. For instance :
+
+```dlg
+; say hello to the player
+"Hello !
+Nice to meet you !"
+; say the name of the NPC
+"My name is Jane."
+```
+
 ### Message options
 
 You can specify options after a message in order to have a different behaviour.
@@ -170,16 +182,117 @@ The DLG language supports different types of values you can give to your variabl
 * **3D vectors**, which are a triplet of floating points, representing a position in 3D space (for instance `vec2(-1.0, 1.0, 0.0)`)
 * **enums**, which are a simple way of enumerating things. For instance, a color could be represented as `enum(Color, Blue)`
 
+Note that there exists shorthands to avoid writing the scope of the variable (local, global, extern) every time you set it.
+* local variables can also be set by omitting the keyword local
+```dlg
+set numberOfApplesEaten 0
+```
+* global variables can also be set by omitting the keyword local and using a hashtag in its place
+```dlg
+set #myGlobalValue 0
+```
+* external variables can also be set by omitting the keyword external ; but since they must have a dot in their name, they can't be taken for a local variable
+```dlg
+set Protagonist.Name "Helen"
+```
+
 We will see in the following sections how to actually use the values of the variables you've set.
 
 # String literals
 
+Now you know know how to set variables, let's see how you can use them in your dialog's messages.
 
+The most obvious use is the following : imagine that at the beginning of your game, the user can choose a name for their character. You probably want to use the name they chose eveytime it's needed in a dialog. Imagine the name is stored in an external variable called `Protagonist.Name`.
+
+DLG provides a useful construct to print the value in a message. You can just write :
+```dlg
+"Hello you ! What's your name again ?
+It's $Protagonist.Name$, right ?"
+```
+
+In the game (let's assume the protagonist's name is Helen), it will appear as :
+
+![](img/str_ex0.gif)
+
+The `$Protagonist.Name$` in the message is called an **inline expression**. It allows you to print values in messages. Here, we used an external variable containing a string, but you can just about use any variable containing any type of value. For instance :
+
+```dlg
+set local numberOfApplesEaten 10
+
+"Wow, you've already eaten $numberOfApplesEaten$ apples ?
+You must have been hungry"
+```
+will appear in the game as
+
+![](img/str_ex1.gif)
+
+You can also do computations (this will be more detailed in  [[another section|Language#Expressions]]) in an inline expression. For instance :
+
+```dlg
+set local numberOfPeopleAtParty 10
+
+"So, if I'm doing this right.
+There's already $numberOfPeopleAtParty$ people at the party."
+"Plus us two, that's $numberOfPeopleAtParty+2$ people total."
+```
+will appear in the game as
+
+![](img/str_ex2.gif)
 
 # Flow control & conditions
 
+A useful construct of the DLG language are **gotos** and **label**. It allows you to go back to some part of the script in order to create a loop. A goto will indicate a label, and upon reaching the goto, the interpreter will go back to the part you've defined a label of the same name.
+For instance, let's take the following script :
+```dlg
+label monstersInCave
+"There's three goblins and an orc in the cave.
+We should be able to take them all out."
+?
+  ->"Understood"
+    "Perfect. Let's go !"
+  ->"What did you say ?"
+    "Alright, let me repeat this."
+    goto monstersInCave
+```
+
+This will appear in game as :
+
+![](img/flow_ex0.gif)
+
+
+There is another way to use variables. You can also use them in conditions
+
+You can combine this, gotos and variables to generate a more organic dialog. For instance :
+
+```dlg
+; the number of times we repeated  
+set local repeated 0
+label monstersInCave
+; say what's in the cave
+"There's three goblins and an orc in the cave.
+We should be able to take them all out."
+?
+  ->"Understood"
+    "Perfect. Let's go !" ; good, the player got it
+  ->"What did you say ?"
+    ; check if we already repeated
+    ? repeated > 0
+      ->true
+        "Come on, focus. I've already told you."
+    ; we repeated one more time
+    set local repeated repeated+1
+    ; repeat
+    "Alright, let me repeat this." ; repeat
+    goto monstersInCave
+```
+
+This will appear in game as :
+
+![](img/flow_ex1.gif)
 
 # Expressions
+
+
 
 # Display options
 
