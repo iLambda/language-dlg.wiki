@@ -25,10 +25,9 @@ You can use special characters (**escape characters**) in your message. For inst
 "Hello !\nNice to meet you !"
 ```
 Will print :
-```
-Hello !
-Nice to meet you !
-```
+
+![](img/msg_ex0.gif)
+
 Escape characters are :
 * `\\` : a backslash
 * `\"` : double quotes
@@ -260,7 +259,9 @@ This will appear in game as :
 ![](img/flow_ex0.gif)
 
 
-There is another way to use variables. You can also use them in conditions
+There is another way to use variables. You can also use them in **conditions**.
+
+Conditions are like choices, except they're done silently without the user seeing. For instance, you might want to display a different message if the charisma score of the character is over or under a certain value. This is what conditions are for.
 
 You can combine this, gotos and variables to generate a more organic dialog. For instance :
 
