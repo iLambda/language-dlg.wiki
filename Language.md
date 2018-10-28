@@ -134,13 +134,52 @@ The two choices will give :
 ![](img/choice_ex1.gif)
 ![](img/choice_ex2.gif)
 
+# Variables
+
+In a DLG script, you can create variables : they are values that will be given a name, and can be reused everywhere in your script. Variables can have three different scopes :
+* **local** variables are only available in your script. For instance, it could be a counter for the number of times you've reached a choice.
+* **global** variables, that are accessible throughout all scripts in your game. For instance, it could be a "friendship counter" increasing when you have a friendly interaction with a character.
+* **extern** variables, that are not directly create in scripts, but are tied to an external value in your game. For instance, it could contain the player's name or the total amount of cash they're carrying.
+
+There are two ways to declare a variable : using the **set** keyword, or using the **ifnset** keyword.
+
+When you want to set a variable, you can simply use the following instruction :
+
+```dlg
+set local numberOfApplesEaten 0
+```
+
+Let's analyse it.
+1. `set`, indicates you want to set a variable.
+2. `local`, indicates the **scope** of the variable (it could also be `global`, or `extern`, as described above).
+3. `numberOfApplesEaten`, is the name you want to give your variable.
+4. `0`, is simply the value you want to give your variable.
+
+Sometimes, you want to ensure a variable has a default value before you override its value by using `set`. This can be done by replacing the `set` keyword by the `ifnset` keyword, which will set the variable only if it has not been set. The previous instruction could then be rewritten as :
+
+```dlg
+ifnset local numberOfApplesEaten 0
+```
+
+The DLG language supports different types of values you can give to your variable :
+* **integers**, whole numbers like 1, -1, 0, 1000
+* **floats**, which are just decimal numbers, like 3.14 or 0.001
+* **booleans**, value that are either *true* or *false* (think of a light switch)
+* **strings**, which are just text, but enclosed in *single quotes* (for instance, `'hey'` is a string)
+* **2D vectors**, which are a pair of floating points, representing a position in 2D space (for instance `vec2(0.0, 1.0)`)
+* **3D vectors**, which are a triplet of floating points, representing a position in 3D space (for instance `vec2(-1.0, 1.0, 0.0)`)
+* **enums**, which are a simple way of enumerating things. For instance, a color could be represented as `enum(Color, Blue)`
+
+We will see in the following sections how to actually use the values of the variables you've set.
+
 # String literals
 
-# Expressions
+
 
 # Flow control & conditions
 
-# Variables
+
+# Expressions
 
 # Display options
 
