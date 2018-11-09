@@ -263,6 +263,50 @@ There is another way to use variables. You can also use them in **conditions**.
 
 Conditions are like choices, except they're done silently without the user seeing. For instance, you might want to display a different message if the charisma score of the character is over or under a certain value. This is what conditions are for.
 
+For instance, for the example presented above, you could write :
+```dlg
+; the charisma value
+set global playerCharisma 10
+
+; tell player
+"Hey, you. Let me assert your style."
+; charisma test
+? playerCharisma
+  -> 0
+    "You look normal."
+  -> c when c > 5
+    "You're magnificent."
+  -> c when c > 0
+    "You have something. You should be working on it."
+  -> _
+    "You look bland."
+```
+Let's analyse this script line by line.
+* `? playerCharisma` announces that we're going to check a value. Here, we're going to check conditions on the variable `playerCharisma`
+* All the lines starting by `->` are called **branches**. They represent cases for the value we're matching in the condition.
+  * `->0` is called a **value pattern**. It will check if the matched value (here, `playerCharisma`) is equal to some value. If it is, the program under it will be ran.
+
+  * `->c when c > 5` and `->c when c > 0` are called **binding patterns**. It is useful when you want to check if the matched value has some property : for instance, if a number is bigger or lesser than a threshold, or if a vector has a null x coordinate.
+    * The **binding condition**, here `c > 0` or `c > 5` is specified after the keyword `when`, and can be any expression of boolean type.
+    * The **binding variable**, here `c`, is set to the current matched value (`playerCharisma`) in the condition (after the `when`) and in the subprogram. It is useful to use the binding variable when the matched value is a complex expression, and you need the result of this complex computation in one of your subprograms. Note that the name of the binding variable must be free, and not in use. For instance, the following program will fail because the binding variable shadows a previously defined variable :
+      ```dlg
+      ; set x
+      set local x 10
+      set local matchedValue 5
+      ? matchedValue
+        ; can't use x as a binding variable; it has already been declared
+        -> x when x > 5
+          nop
+        -> 5
+          nop
+        -> _
+          nop
+      ```
+
+    * The **subprogram** (here, the message sent to the user) is what will be ran if the condition matches
+
+  * `->_` is called **wildcard pattern**, and matches everything that has not been matched by previous patterns. For instance, in this example, if the value is not matched by `->0`, `->c when c > 0`, `->c when c > 5`, then the wilcard pattern will match and run the subrogram associated with it.
+
 You can combine this, gotos and variables to generate a more organic dialog. For instance :
 
 ```dlg
