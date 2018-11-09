@@ -2,13 +2,17 @@
 
 This project depends on the following modules :
 
-menhir
-dune
-ANSITerminal
+* menhir
+* dune
+* ANSITerminal
+* dlist
+* lwt
+* lambda-term
+
 You can install them by typing :
 
 ```bash
-$$ opam install menhir dune ANSITerminal
+$$ opam install menhir dune ANSITerminal dlist lwt lambda-term
 ```
 You can build the project by going to the root folder and using :
 ```bash
